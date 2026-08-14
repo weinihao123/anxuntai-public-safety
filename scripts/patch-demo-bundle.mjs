@@ -111,7 +111,6 @@ output = output.replace('}],Kx=[{id:`hazard-1`', '},...ANXUN_DEMO_TASKS],Kx=[{id
 output = output.replace('full_name:`陈安宁`,role:`inspector`,department:', 'full_name:`陈安宁`,role:`admin`,is_platform_admin:!0,organization_name:`市级管理中心`,department:')
 output = output.replace('Xx={dashboard:`/dashboard`,tasks:`/tasks`,records:`/records`,hazards:`/hazards`,organization:`/organization`,account:`/account`,"app-release":`/app-release`}', 'ANXUN_BASE=window.location.hostname.endsWith(`github.io`)?`/anxuntai-public-safety`:"",Xx={dashboard:`${ANXUN_BASE}/dashboard`,tasks:`${ANXUN_BASE}/tasks`,records:`${ANXUN_BASE}/records`,hazards:`${ANXUN_BASE}/hazards`,organization:`${ANXUN_BASE}/organization`,account:`${ANXUN_BASE}/account`,"app-release":`${ANXUN_BASE}/app-release`}')
 output = output.replace('fetch(`/category-templates/manifest.json`)', 'fetch(`${ANXUN_BASE}/category-templates/manifest.json`)')
-output = output.replace('href:e.file,download:!0', 'href:`${ANXUN_BASE}${e.file}`,download:!0')
 
 for (const filename of ['index-CHZPWMbQ.js', 'admin-demo.js']) {
   await fs.writeFile(path.join(root, 'assets', filename), output)
