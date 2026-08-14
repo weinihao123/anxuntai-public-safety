@@ -7,6 +7,15 @@ export default defineConfig({
   plugins: [
     {
       name: 'copy-category-templates',
+      transform(code, id) {
+        if (!id.endsWith('assets/index-CHZPWMbQ.js') && !id.endsWith('assets/admin-demo.js')) {
+          return null
+        }
+        return code.replace(
+          'href:e.file,download:!0',
+          'href:`${ANXUN_BASE}${e.file}`,download:!0',
+        )
+      },
       closeBundle() {
         cpSync(
           resolve(import.meta.dirname, 'category-templates'),
